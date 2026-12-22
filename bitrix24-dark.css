@@ -256,6 +256,9 @@
 	--im-message-base__background-color: var(--surface-message);
 	--im-message-base__background-color_menu_hover: var(--color-dark-grey);
 	--im-message-base__background-color_self: var(--surface-message-self);
+	--im-message-base__background-color_error: #4d262b;
+	--im-message-base__background-color_self-error: #4d262b;
+	--im-message-base__border-color_error: #8c3b46;
 	--bx-im-message-quote__color_name: var(--text-tertiary);
 	--bx-im-message-quote__color_time: var(--text-secondary);
 	--bx-im-message-quote__background: var(--state-hover);
@@ -2645,5 +2648,30 @@ body:has([class*="intranet-user-profile"]) [class*="gratitude"][class*="icon"] {
 .bx-im-messenger__list_container .ui-counter[class*="muted"] .ui-counter__value,
 .bx-im-messenger__list_container .ui-counter-gray .ui-counter__value,
 [class*="bx-im-list-container-filter-row"] .ui-counter__value {
+	color: #eef1f6 !important;
+}
+
+/* 16. Неотправленные сообщения с ошибкой (тёмно-бордовый фон вместо светло-розового) */
+.bx-im-message-base__wrap.--error .bx-im-message-base__body,
+.bx-im-message-base__container.--error .bx-im-message-base__body,
+.bx-im-message-base__body.--error,
+[class*="bx-im-message-"][class*="error"] .bx-im-message-base__body {
+	background-color: #4d262b !important;
+	border: 1px solid #8c3b46 !important;
+	color: #eef1f6 !important;
+	--im-message-base__background-color: #4d262b !important;
+	--im-message-base__background-color_self: #4d262b !important;
+	--im-message-base__background-color_error: #4d262b !important;
+}
+
+.bx-im-message-base__wrap.--error .bx-im-message-base__body::before,
+.bx-im-message-base__container.--error .bx-im-message-base__body::before,
+.bx-im-message-base__body.--error::before {
+	background: url("data:image/svg+xml;charset=utf-8,%3Csvg width='4' height='9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.202 9H4V0C3.854 2.61 2.008 5.042.354 6.718-.4 7.482.13 9 1.202 9z' fill='%234d262b'/%3E%3C/svg%3E") !important;
+}
+
+.bx-im-message-base__wrap.--error .bx-im-message-default-content__text,
+.bx-im-message-base__container.--error .bx-im-message-default-content__text,
+.bx-im-message-base__body.--error .bx-im-message-default-content__text {
 	color: #eef1f6 !important;
 }
